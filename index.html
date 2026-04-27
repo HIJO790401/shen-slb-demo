@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沈耀語意生命通道｜Shen-Yao Semantic Life Bridge</title>
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --card:#111827;
+      --panel:#0B1120;
+      --border:#2A3448;
+      --text:#F8FAFC;
+      --muted:#CBD5E1;
+      --gold:#D6A84F;
+      --blue:#38BDF8;
+      --amber:#F59E0B;
+      --teal:#2DD4BF;
+      --rose:#FB7185;
+      --red:#EF4444;
+      --green:#22C55E;
+      --straw:#FF5C8A;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(214,168,79,.10), transparent 28%),
+        #070A12;
+      color:var(--text);
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif;
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:auto;
+      padding:28px 18px 48px;
+    }
+
+    header{
+      border:1px solid var(--border);
+      background:rgba(17,24,39,.88);
+      border-radius:24px;
+      padding:26px;
+      box-shadow:0 0 42px rgba(56,189,248,.08);
+    }
+
+    .tag{
+      color:var(--gold);
+      font-weight:800;
+      letter-spacing:.04em;
+      font-size:14px;
+    }
+
+    h1{
+      margin:8px 0 6px;
+      font-size:clamp(30px,5vw,52px);
+      line-height:1.1;
+    }
+
+    h2{
+      margin:0;
+      color:var(--muted);
+      font-size:clamp(16px,3vw,24px);
+      font-weight:500;
+    }
+
+    h3{
+      margin-top:0;
+      color:var(--text);
+    }
+
+    h4{
+      margin:18px 0 8px;
+      color:var(--gold);
+    }
+
+    .notice{
+      margin-top:18px;
+      padding:14px 16px;
+      border-left:4px solid var(--gold);
+      background:rgba(214,168,79,.08);
+      border-radius:14px;
+      color:#FDECC8;
+    }
+
+    .ownerBox{
+      margin-top:18px;
+      padding:16px;
+      border:1px solid rgba(214,168,79,.35);
+      background:rgba(214,168,79,.06);
+      border-radius:18px;
+      display:grid;
+      gap:6px;
+    }
+
+    .ownerBox b{
+      color:var(--gold);
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 16px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:800;
+      border:1px solid var(--border);
+      color:var(--text);
+      background:rgba(255,255,255,.05);
+      transition:.18s ease;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      border-color:var(--gold);
+      box-shadow:0 0 0 1px rgba(214,168,79,.25);
+    }
+
+    .btn.primary{
+      color:#06121F;
+      background:linear-gradient(135deg,#FDE68A,#D6A84F);
+      border-color:#D6A84F;
+    }
+
+    .btn.secondary{
+      color:#E0F2FE;
+      background:rgba(56,189,248,.10);
+      border-color:rgba(56,189,248,.35);
+    }
+
+    .principles{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin:18px 0;
+    }
+
+    .principles div{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      padding:13px;
+      border-radius:16px;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .principles strong{
+      color:var(--text);
+      display:block;
+      margin-bottom:3px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:1fr 1.25fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .card,.response,.vectors,.replay,.apiBox{
+      background:rgba(17,24,39,.88);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:18px;
+    }
+
+    .case{
+      cursor:pointer;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:12px;
+      background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+      transition:.18s ease;
+    }
+
+    .case:hover,.case.active{
+      transform:translateY(-2px);
+      border-color:var(--gold);
+      box-shadow:0 0 0 1px rgba(214,168,79,.25);
+    }
+
+    .case b{
+      display:block;
+      font-size:18px;
+      margin-bottom:3px;
+    }
+
+    .case small{
+      color:var(--muted);
+    }
+
+    .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      margin-top:10px;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .blue{color:var(--blue);background:rgba(56,189,248,.1)}
+    .amber{color:var(--amber);background:rgba(245,158,11,.1)}
+    .teal{color:var(--teal);background:rgba(45,212,191,.1)}
+    .rose{color:var(--rose);background:rgba(251,113,133,.1)}
+
+    .row{
+      display:grid;
+      grid-template-columns:170px 1fr;
+      gap:10px;
+      padding:10px 0;
+      border-bottom:1px solid rgba(42,52,72,.65);
+    }
+
+    .row:last-child{
+      border-bottom:0;
+    }
+
+    .label{
+      color:var(--gold);
+      font-weight:800;
+    }
+
+    .value{
+      color:var(--text);
+    }
+
+    .en{
+      color:var(--muted);
+      font-size:.92em;
+      margin-top:2px;
+    }
+
+    .symbol{
+      font-size:24px;
+      color:var(--gold);
+      letter-spacing:.06em;
+    }
+
+    .sample{
+      margin:12px 0;
+      padding:14px;
+      border-radius:14px;
+      background:rgba(56,189,248,.06);
+      border:1px dashed rgba(56,189,248,.35);
+      color:#E0F2FE;
+    }
+
+    .bar{
+      margin:10px 0;
+    }
+
+    .barTop{
+      display:flex;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .track{
+      height:9px;
+      background:#1F2937;
+      border-radius:99px;
+      overflow:hidden;
+      margin-top:4px;
+    }
+
+    .fill{
+      height:100%;
+      background:var(--gold);
+      border-radius:99px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    ol{
+      margin:10px 0 0;
+      padding-left:20px;
+      color:var(--muted);
+    }
+
+    .apiBox{
+      margin-top:18px;
+      text-align:center;
+      background:
+        linear-gradient(135deg, rgba(214,168,79,.09), rgba(56,189,248,.06)),
+        rgba(17,24,39,.88);
+    }
+
+    .apiBox p{
+      color:var(--muted);
+      margin:8px auto 0;
+      max-width:820px;
+    }
+
+    footer{
+      margin-top:22px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .sig{
+      color:var(--gold);
+      font-weight:800;
+      font-size:15px;
+    }
+
+    @media(max-width:850px){
+      .layout,.grid2,.principles{
+        grid-template-columns:1fr;
+      }
+
+      .row{
+        grid-template-columns:1fr;
+      }
+
+      header{
+        padding:22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">🩸Ω∞8888｜Controlled Preset Demo v1</div>
+      <h1>沈耀語意生命通道</h1>
+      <h2>Shen-Yao Semantic Life Bridge</h2>
+
+      <div class="notice">
+        本 Demo 不診斷、不治療、不收集資料、不開放自由輸入。它只展示「病症入口 → 通道缺口 → 系統判定 → 一步輔助 → 責任邊界 → Replay 回放」。<br>
+        This demo does not diagnose, treat, collect data, or accept free-text input. It only demonstrates the semantic channel support flow.
+      </div>
+
+      <div class="ownerBox">
+        <div><b>創辦人｜Founder：</b>許文耀 / 沈耀888π｜Wen-Yao Hsu / Shen Yao 888π</div>
+        <div><b>身份｜Role：</b>語意防火牆創辦人｜Founder of Semantic Firewall</div>
+        <div><b>地點｜Location：</b>台灣台中｜Taichung, Taiwan</div>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" href="https://hijo790401.github.io/shen-yao-portal/" target="_blank" rel="noopener noreferrer">
+          進入官方網站｜Official Portal
+        </a>
+        <a class="btn secondary" href="mailto:ken0963521@gmail.com?subject=Shen-Yao%20Semantic%20Life%20Bridge%20API%20Inquiry">
+          完整 API 洽詢｜Full API Inquiry
+        </a>
+      </div>
+    </header>
+
+    <section class="principles">
+      <div>
+        <strong>人不是病名</strong>
+        A person is not a label.
+      </div>
+      <div>
+        <strong>病名只是入口</strong>
+        A label is only an entry.
+      </div>
+      <div>
+        <strong>通道才是補齊點</strong>
+        The channel is what we bridge.
+      </div>
+      <div>
+        <strong>責任鏈才是穩定器</strong>
+        Responsibility stabilizes.
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="card">
+        <h3>固定案例｜Preset Cases</h3>
+        <div id="caseList"></div>
+      </section>
+
+      <section class="response">
+        <h3>系統回應｜System Response</h3>
+        <div id="sampleBox" class="sample"></div>
+        <div id="responseBox"></div>
+      </section>
+    </main>
+
+    <section class="grid2">
+      <div class="vectors">
+        <h3>可計算向量｜Computable Vectors</h3>
+        <div id="vectorBox"></div>
+      </div>
+
+      <div class="replay">
+        <h3>Replay 回放鏈｜Replay Chain</h3>
+        <ol id="replayBox"></ol>
+      </div>
+    </section>
+
+    <section class="apiBox">
+      <h3>完整 API 與系統整合｜Full API & System Integration</h3>
+      <p>
+        本頁為純前端固定範本展示版。若需要完整 API、企業整合、語意防火牆接入、責任鏈回放規格，請至官方網站或透過官網信箱聯絡。
+      </p>
+      <p>
+        This page is a pure frontend controlled preset demo. For the full API, enterprise integration, Semantic Firewall connection, and responsibility-chain replay specification, please contact through the official website or official contact email.
+      </p>
+      <div class="actions" style="justify-content:center;">
+        <a class="btn primary" href="https://hijo790401.github.io/shen-yao-portal/" target="_blank" rel="noopener noreferrer">
+          官方網站｜Official Website
+        </a>
+        <a class="btn secondary" href="mailto:ken0963521@gmail.com?subject=Full%20API%20Inquiry%20-%20Shen-Yao%20Semantic%20Life%20Bridge">
+          聯絡完整 API｜Contact for Full API
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="sig">許文耀 / 沈耀888π｜語意防火牆創辦人</div>
+      <div>Wen-Yao Hsu / Shen Yao 888π｜Founder of Semantic Firewall</div>
+      <div>台灣台中｜Taichung, Taiwan</div>
+    </footer>
+  </div>
+
+  <script>
+    const cases = [
+      {
+        id:"semantic",
+        color:"blue",
+        titleZH:"CASE 01｜語義交集通道",
+        titleEN:"Semantic Intersection Channel",
+        entryZH:"自閉症譜系／社交語意困難",
+        entryEN:"Autism Spectrum / Social-Semantic Difficulty",
+        sample:"我不是不想說話，是我不知道別人到底要我怎麼回答。每次被逼著看人眼睛，我就更想逃。",
+        state:"ASSIST",
+        channelZH:"語義交集通道",
+        channelEN:"Semantic Intersection Channel",
+        body:"∅∥",
+        gap:"∩",
+        understand:"你不是沒有想法，也不是故意不回應。你卡住的是內在語義和外部社交格式之間的交集。",
+        next:"把你真正想表達的意思，用一句文字寫下來，不需要眼神、不需要寒暄。",
+        boundary:"本 Demo 不診斷、不治療、不要求你變正常，只示範語義通道翻譯。",
+        review:true,
+        crisis:false,
+        label:{
+          autism_spectrum:.92,
+          cognitive_delay:.08,
+          physical_output_block:.02,
+          emotional_dysregulation:.21
+        },
+        gapv:{
+          semantic_gap:.94,
+          memory_task_gap:.10,
+          output_action_gap:.04,
+          emotion_boundary_gap:.22
+        },
+        resp:{
+          subject_clear:.82,
+          causality_clear:.74,
+          boundary_clear:.86,
+          knowledge_checkable:.70,
+          responsibility_assigned:.78,
+          replay_available:.90
+        },
+        stability:.80,
+        replay:[
+          "範本輸入｜Preset input",
+          "偵測社交語意交集缺口｜Detect social-semantic intersection gap",
+          "選擇語義交集通道｜Select Semantic Intersection Channel",
+          "給出低壓文字表達下一步｜Provide low-pressure text expression step",
+          "保留不診斷、不治療邊界｜Keep no-diagnosis and no-treatment boundary"
+        ]
+      },
+      {
+        id:"memory",
+        color:"amber",
+        titleZH:"CASE 02｜記憶任務通道",
+        titleEN:"Memory Task Channel",
+        entryZH:"認知發展較慢／學習困難",
+        entryEN:"Cognitive Delay / Learning Difficulty",
+        sample:"我今天本來想整理房間，但東西太多，我不知道先做哪一個，最後全部都沒做。",
+        state:"ASSIST",
+        channelZH:"記憶任務通道",
+        channelEN:"Memory Task Channel",
+        body:"ℕ",
+        gap:"∑∞",
+        understand:"你不是沒有能力，而是任務太多、順序太亂，讓記憶與執行通道卡住。",
+        next:"現在只選一件最小的事：先把地上的一個物品放回固定位置。",
+        boundary:"本 Demo 不評價智力，只示範任務拆小與記憶穩定。",
+        review:false,
+        crisis:false,
+        label:{
+          autism_spectrum:.10,
+          cognitive_delay:.88,
+          physical_output_block:.06,
+          emotional_dysregulation:.18
+        },
+        gapv:{
+          semantic_gap:.12,
+          memory_task_gap:.91,
+          output_action_gap:.09,
+          emotion_boundary_gap:.20
+        },
+        resp:{
+          subject_clear:.78,
+          causality_clear:.82,
+          boundary_clear:.80,
+          knowledge_checkable:.72,
+          responsibility_assigned:.76,
+          replay_available:.88
+        },
+        stability:.79,
+        replay:[
+          "範本輸入｜Preset input",
+          "偵測記憶與任務順序缺口｜Detect memory and task-order gap",
+          "選擇記憶任務通道｜Select Memory Task Channel",
+          "產生單步任務｜Generate one-step task",
+          "留下 Replay 摘要｜Keep replay summary"
+        ]
+      },
+      {
+        id:"output",
+        color:"teal",
+        titleZH:"CASE 03｜輸出實現通道",
+        titleEN:"Output Realization Channel",
+        entryZH:"肢體／語言輸出障礙",
+        entryEN:"Physical / Speech Output Difficulty",
+        sample:"我知道我想畫一個畫面，但我的手做不到，我希望有人能幫我把腦中的畫面變成文字或圖像指令。",
+        state:"ASSIST",
+        channelZH:"輸出實現通道",
+        channelEN:"Output Realization Channel",
+        body:"ℝ",
+        gap:"↗",
+        understand:"你的心智意圖是清楚的，卡住的是身體或工具輸出通道。",
+        next:"先把腦中的畫面說成三個元素：主體、背景、光線。",
+        boundary:"本 Demo 不替你決定創作，只協助把意圖轉成可輸出格式。",
+        review:false,
+        crisis:false,
+        label:{
+          autism_spectrum:.04,
+          cognitive_delay:.08,
+          physical_output_block:.93,
+          emotional_dysregulation:.10
+        },
+        gapv:{
+          semantic_gap:.16,
+          memory_task_gap:.11,
+          output_action_gap:.95,
+          emotion_boundary_gap:.09
+        },
+        resp:{
+          subject_clear:.90,
+          causality_clear:.84,
+          boundary_clear:.83,
+          knowledge_checkable:.74,
+          responsibility_assigned:.80,
+          replay_available:.91
+        },
+        stability:.84,
+        replay:[
+          "範本輸入｜Preset input",
+          "偵測輸出實現缺口｜Detect output realization gap",
+          "選擇輸出實現通道｜Select Output Realization Channel",
+          "將意圖拆成可生成元素｜Break intention into generatable elements",
+          "保留本人意圖邊界｜Keep the user’s intention boundary"
+        ]
+      },
+      {
+        id:"emotion",
+        color:"rose",
+        titleZH:"CASE 04｜真實責任邊界通道",
+        titleEN:"Truth Boundary Channel",
+        entryZH:"情緒不穩／焦慮憤怒／高敏感",
+        entryEN:"Emotional Dysregulation / Anxiety-Anger / High Sensitivity",
+        sample:"我現在很生氣，因為我覺得對方一直否認我說的事，但我不想把事情弄得更糟。",
+        state:"MAP",
+        channelZH:"真實責任邊界通道",
+        channelEN:"Truth Boundary Channel",
+        body:"±",
+        gap:"⊡",
+        understand:"你的情緒不是問題本身，真正需要先定位的是：被否認、失控感與下一步邊界。",
+        next:"現在只做一件事：先寫下『我被否認的是哪一句事實』。",
+        boundary:"本 Demo 不壓制情緒，也不鼓勵失控，只示範來源、邊界與回放。",
+        review:true,
+        crisis:false,
+        label:{
+          autism_spectrum:.08,
+          cognitive_delay:.06,
+          physical_output_block:.03,
+          emotional_dysregulation:.90
+        },
+        gapv:{
+          semantic_gap:.18,
+          memory_task_gap:.12,
+          output_action_gap:.05,
+          emotion_boundary_gap:.93
+        },
+        resp:{
+          subject_clear:.76,
+          causality_clear:.70,
+          boundary_clear:.66,
+          knowledge_checkable:.68,
+          responsibility_assigned:.72,
+          replay_available:.86
+        },
+        stability:.73,
+        replay:[
+          "範本輸入｜Preset input",
+          "偵測情緒邊界缺口｜Detect emotional boundary gap",
+          "選擇真實責任邊界通道｜Select Truth Boundary Channel",
+          "先定位被否認的事實｜Locate the denied fact first",
+          "避免情緒直接接管行動｜Prevent emotion from directly taking over action"
+        ]
+      }
+    ];
+
+    const caseList = document.getElementById("caseList");
+    const responseBox = document.getElementById("responseBox");
+    const sampleBox = document.getElementById("sampleBox");
+    const vectorBox = document.getElementById("vectorBox");
+    const replayBox = document.getElementById("replayBox");
+
+    function renderCases(){
+      caseList.innerHTML = cases.map((c,i)=>`
+        <div class="case ${i===0 ? "active" : ""}" onclick="selectCase('${c.id}', this)">
+          <b>${c.titleZH}</b>
+          <small>${c.titleEN}</small><br>
+          <span class="pill ${c.color}">${c.entryZH}</span>
+        </div>
+      `).join("");
+    }
+
+    function row(label,value,en=""){
+      return `
+        <div class="row">
+          <div class="label">${label}</div>
+          <div class="value">
+            ${value}
+            ${en ? `<div class="en">${en}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function bars(obj){
+      return Object.entries(obj).map(([k,v])=>`
+        <div class="bar">
+          <div class="barTop">
+            <span>${k}</span>
+            <span>${Math.round(v * 100)}%</span>
+          </div>
+          <div class="track">
+            <div class="fill" style="width:${v * 100}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function render(c){
+      sampleBox.innerHTML = `
+        <b>範本輸入｜Preset Sample</b><br>
+        ${c.sample}
+      `;
+
+      responseBox.innerHTML =
+        row("STATE｜狀態", c.state) +
+        row("LABEL入口", c.entryZH, c.entryEN) +
+        row("CHANNEL｜通道", c.channelZH, c.channelEN) +
+        row("BODY_SYMBOL｜本體符號", `<span class="symbol">${c.body}</span>`) +
+        row("GAP_SYMBOL｜缺口符號", `<span class="symbol">${c.gap}</span>`) +
+        row("I_UNDERSTAND｜我理解的是", c.understand) +
+        row("NEXT_ONE_STEP｜現在只做一步", c.next) +
+        row("BOUNDARY｜邊界", c.boundary) +
+        row("HUMAN_REVIEW_NEEDED", c.review ? "true" : "false") +
+        row("CRISIS_GATE", c.crisis ? "true" : "false");
+
+      vectorBox.innerHTML = `
+        <h4>LABEL_VECTOR</h4>
+        ${bars(c.label)}
+        <h4>GAP_VECTOR</h4>
+        ${bars(c.gapv)}
+        <h4>RESPONSIBILITY_VECTOR</h4>
+        ${bars(c.resp)}
+        <div class="notice">STABILITY_SCORE = ${c.stability.toFixed(2)}</div>
+      `;
+
+      replayBox.innerHTML = c.replay.map(x=>`<li>${x}</li>`).join("");
+    }
+
+    function selectCase(id, el){
+      document.querySelectorAll(".case").forEach(x=>x.classList.remove("active"));
+      el.classList.add("active");
+      render(cases.find(c=>c.id === id));
+    }
+
+    renderCases();
+    render(cases[0]);
+  </script>
+</body>
+</html>
